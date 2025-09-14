@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Finale — Netflix Birthday Special</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --bg1: #1b0000;
+      --bg2: #0f0f0f;
+      --netflix-red: #e50914;
+      --white: #ffffff;
+      --muted: rgba(255,255,255,0.75);
+    }
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+    body{
+      background: radial-gradient(ellipse at top, rgba(229,9,20,0.09) 0%, transparent 30%), linear-gradient(180deg,var(--bg1),var(--bg2));
+      color:var(--white);
+      overflow:hidden;
+    }
+
+    /* layout */
+    .stage{
+      position:relative;
+      width:100%;
+      height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:40px;
+      box-sizing:border-box;
+    }
+
+    .center-card{
+      position:relative;
+      width:min(1100px,95%);
+      max-width:1200px;
+      min-height:560px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.02);
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:48px;
+      gap:28px;
+    }
+
+    /* left content */
+    .left {
+      width:60%;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      align-items:flex-start;
+    }
+
+    .netflix-tag{
+      color:var(--netflix-red);
+      font-weight:700;
+      letter-spacing:1px;
+      font-size:18px;
+      opacity:0;
+      transform:translateY(-8px);
+      animation:fadeInUp .7s .2s both;
+    }
+
+    .sub{
+      color:var(--muted);
+      font-size:14px;
+      margin-top:6px;
+      opacity:0;
+      transform:translateY(-6px);
+      animation:fadeInUp .7s .3s both;
+    }
+
+    .title {
+      font-size:56px;
+      font-weight:800;
+      letter-spacing:2px;
+      line-height:0.9;
+      color:var(--white);
+      text-transform:uppercase;
+      margin:6px 0 0 0;
+      opacity:0;
+      transform:scale(.85) translateY(12px);
+      animation:zoomIn .9s .6s cubic-bezier(.2,.9,.2,1) both;
+      text-shadow:
+        0 6px 30px rgba(0,0,0,0.6),
+        0 0 18px rgba(229,9,20,0.06);
+    }
+
+    .title .glow {
+      display:inline-block;
+      padding:0 8px;
+      background: linear-gradient(90deg, rgba(229,9,20,0.18), rgba(255,255,255,0.03));
+      border-radius:6px;
+    }
+
+    .subtitle {
+      font-size:18px;
+      color:var(--muted);
+      margin-top:6px;
+      opacity:0;
+      transform:translateY(8px);
+      animation:fadeInUp .7s 1.2s both;
+      max-width:58%;
+    }
+
+    .credits {
+      margin-top:18px;
+      color:rgba(255,255,255,0.85);
+      font-size:14px;
+      opacity:0;
+      transform:translateY(8px);
+      animation:fadeInUp .7s 1.4s both;
+    }
+
+    /* right calendar card */
+    .right {
+      width:36%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      position:relative;
+    }
+
+    .calendar {
+      width:220px;
+      height:260px;
+      background:linear-gradient(180deg,#fff,#f7f7f7);
+      color:#111;
+      border-radius:10px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.6);
+      transform:translateX(140px) rotate(-6deg);
+      opacity:0;
+      animation:slideInRight .8s 1s cubic-bezier(.2,.9,.2,1) both;
+      padding:18px;
+      box-sizing:border-box;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      align-items:flex-start;
+    }
+
+    .cal-month{
+      font-weight:800;
+      font-size:18px;
+      color:var(--netflix-red);
+    }
+    .cal-day{
+      font-size:72px;
+      font-weight:900;
+      color:#111;
+      margin-top:-6px;
+    }
+    .cal-year{
+      font-size:12px;
+      color:#666;
+      margin-top:-6px;
+    }
+
+    /* bottom area for buttons */
+    .actions{
+      position:absolute;
+      bottom:28px;
+      left:48px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+
+    .btn {
+      border: none;
+      padding:10px 16px;
+      border-radius:8px;
+      font-weight:700;
+      cursor:pointer;
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      justify-content:center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .btn.play {
+      background:var(--netflix-red);
+      color:white;
+      transform:translateY(10px);
+      transition:transform .18s ease;
+    }
+    .btn.play:hover{ transform:translateY(0); }
+    .btn.replay { background: rgba(255,255,255,0.06); color:var(--white); }
+    .btn.exit { background: rgba(255,255,255,0.08); color:var(--white); }
+
+    /* decorative spotlight */
+    .spot {
+      position:absolute;
+      width:100%;
+      height:100%;
+      top:0;left:0;
+      pointer-events:none;
+      mix-blend-mode:screen;
+      opacity:0.18;
+      background:
+        radial-gradient(400px 120px at 20% 20%, rgba(255,255,255,0.06), transparent 10%),
+        radial-gradient(600px 160px at 80% 70%, rgba(255,255,255,0.04), transparent 12%);
+      filter: blur(1px);
+    }
+
+    /* confetti canvas goes full-bleed */
+    canvas#confetti {
+      position:fixed;
+      z-index:1200;
+      inset:0;
+      pointer-events:none;
+    }
+
+    /* small responsive tweaks */
+    @media (max-width:880px){
+      .center-card{flex-direction:column; align-items:flex-start; padding:28px; min-height:640px;}
+      .left{width:100%}
+      .right{width:100%; margin-top:6px; justify-content:flex-end;}
+      .subtitle{max-width:100%}
+      .calendar{transform:translateX(0) rotate(0); width:60%; height:200px; align-self:center; animation:slideInRight .7s .9s both;}
+      .title{font-size:40px}
+    }
+
+    /* animations */
+    @keyframes fadeInUp{from{opacity:0; transform:translateY(-6px)} to{opacity:1; transform:none}}
+    @keyframes zoomIn{from{opacity:0; transform:scale(.85) translateY(20px)} to{opacity:1; transform:none}}
+    @keyframes slideInRight{from{opacity:0; transform:translateX(140px) rotate(-6deg)} to{opacity:1; transform:translateX(0) rotate(0)}}
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="center-card" id="card">
+      <div class="left">
+        <div class="netflix-tag">A NETFLIX ORIGINAL</div>
+        <div class="title"><span class="glow">HAPPY BIRTHDAY</span> HAFIZ</div>
+        <div class="subtitle" id="subtitle">15 September 2025 — represented for hafiz</div>
+        <div class="credits" id="credits">
+          Episode Special: "Birthday Story of Hafiz"<br>
+          Starring: Hafiz • Written & Presented: hns
+        </div>
+
+        <div class="actions" style="position:static; margin-top:18px;">
+          <button class="btn play" id="btnCelebrate"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="margin-right:6px"><path d="M5 3v18l15-9L5 3z" fill="#fff"/></svg> Celebrate</button>
+          <button class="btn replay" id="btnReplay">↻ Replay</button>
+          <button class="btn exit" id="btnExit">⤶ Exit</button>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="calendar" id="calendar">
+          <div class="cal-month" id="calMonth">SEP</div>
+          <div class="cal-day" id="calDay">15 </div>
+          <div class="cal-year" id="calYear">2025</div>
+        </div>
+      </div>
+
+      <div class="spot" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- confetti canvas -->
+  <canvas id="confetti"></canvas>
+
+  <script>
+    /* ---------- small helper for randomized confetti ---------- */
+    const confettiCanvas = document.getElementById('confetti');
+    const ctx = confettiCanvas.getContext('2d');
+    let W = confettiCanvas.width = innerWidth;
+    let H = confettiCanvas.height = innerHeight;
+
+    window.addEventListener('resize', () => {
+      W = confettiCanvas.width = innerWidth;
+      H = confettiCanvas.height = innerHeight;
+    });
+
+    // confetti particles
+    let confetti = [];
+    function spawnConfetti(count=120){
+      confetti = [];
+      for(let i=0;i<count;i++){
+        confetti.push({
+          x: Math.random()*W,
+          y: Math.random()* -H*0.3,
+          w: 6 + Math.random()*10,
+          h: 8 + Math.random()*12,
+          vx: -2 + Math.random()*4,
+          vy: 2 + Math.random()*6,
+          tilt: Math.random()*360,
+          color: (Math.random()<0.6) ? "#e50914" : (Math.random()<0.5 ? "#ffffff" : "#f8b229"),
+          rotSpeed: (Math.random()-0.5)*0.2,
+          life: 0
+        });
+      }
+    }
+
+    let running = false;
+    function drawConfetti(){
+      if(!running) return;
+      ctx.clearRect(0,0,W,H);
+      for(let p of confetti){
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.02; // gravity
+        p.tilt += p.rotSpeed;
+        p.life += 1;
+        // draw as rotated rect
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.tilt);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+        ctx.restore();
+      }
+      // remove offscreen
+      confetti = confetti.filter(p => p.y < H + 100);
+      requestAnimationFrame(drawConfetti);
+    }
+
+    /* ---------- fireworks (simple burst) ---------- */
+    const fireworkParticles = [];
+    function spawnFirework(x,y){
+      const count = 28 + Math.floor(Math.random()*12);
+      for(let i=0;i<count;i++){
+        fireworkParticles.push({
+          x,y,
+          vx: (Math.random()-0.5)*6,
+          vy: (Math.random()-0.5)*6,
+          r: 2+Math.random()*3,
+          color: (Math.random()<0.6) ? "#ffd166" : "#ffffff",
+          life: 60 + Math.floor(Math.random()*30)
+        });
+      }
+    }
+    function drawFireworks(){
+      if(!running) return;
+      for(let p of fireworkParticles){
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.06;
+        p.life--;
+      }
+      // draw
+      for(let p of fireworkParticles){
+        ctx.beginPath();
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = Math.max(0, p.life/70);
+        ctx.arc(p.x, p.y, Math.max(0.5, p.r*p.life/80), 0, Math.PI*2);
+        ctx.fill();
+      }
+      // remove dead
+      for(let i=fireworkParticles.length-1;i>=0;i--) if(fireworkParticles[i].life<=0) fireworkParticles.splice(i,1);
+      requestAnimationFrame(drawFireworks);
+    }
+
+    /* ---------- orchestrator: start & stop effects ---------- */
+    function startShow(){
+      // quick flash to simulate projector
+      const card = document.getElementById('card');
+      card.animate([{filter:'brightness(1)'},{filter:'brightness(1.2)'},{filter:'brightness(1)'}], {duration:800, easing:'ease-out'});
+
+      spawnConfetti(140); // spawn confetti
+      running = true;
+      drawConfetti();
+      drawFireworks();
+
+      // spawn a few fireworks at random positions with delay
+      setTimeout(()=>spawnFirework(W*0.2, H*0.2), 500);
+      setTimeout(()=>spawnFirework(W*0.8, H*0.28), 900);
+      setTimeout(()=>spawnFirework(W*0.45, H*0.15), 1400);
+      setTimeout(()=>spawnFirework(W*0.6, H*0.25), 2000);
+      // continue some bursts
+      let burstInterval = setInterval(()=> {
+        if(!running) { clearInterval(burstInterval); return; }
+        spawnFirework(Math.random()*W*0.8+W*0.1, Math.random()*H*0.35+H*0.05);
+      }, 1200);
+
+      // subtle screen shake and glow on big title
+      const titleEl = document.querySelector('.title');
+      titleEl.animate([{transform:'scale(1) translateY(0)'} , {transform:'scale(1.02) translateY(-4px)'}, {transform:'scale(1) translateY(0)'}], {duration:1200, easing:'ease-in-out'});
+    }
+
+    function stopShow(){
+      running = false;
+      confetti = [];
+      fireworkParticles.length = 0;
+      ctx.clearRect(0,0,W,H);
+    }
+
+    /* ---------- UI controls ---------- */
+    document.getElementById('btnCelebrate').addEventListener('click', ()=>{
+      stopShow();
+      startShow();
+      // small pre-animate the right calendar card bounce
+      const cal = document.getElementById('calendar');
+      cal.animate([{transform:'translateY(0) rotate(0)'},{transform:'translateY(-12px) rotate(0)'} , {transform:'translateY(0) rotate(0)'}], {duration:900, easing:'cubic-bezier(.2,.9,.2,1)'});
+    });
+
+    document.getElementById('btnReplay').addEventListener('click', ()=>{
+      // restart animations by reflowing keyframes
+      const card = document.getElementById('card');
+      card.style.animation = 'none';
+      void card.offsetHeight;
+      card.style.animation = '';
+      // also restart confetti/fireworks
+      stopShow();
+      setTimeout(()=> startShow(), 160);
+    });
+
+    document.getElementById('btnExit').addEventListener('click', ()=>{
+      // go back to index.html (password page) — change if your file named different
+      window.location.href = "index.html";
+    });
+
+    // auto-play show once page loaded
+    window.addEventListener('load', ()=>{
+      // small staged intro: reveal elements (already animated via CSS), then start confetti
+      setTimeout(()=> startShow(), 900);
+      // periodic fireworks so it keeps lively
+      setInterval(()=> {
+        if(running) spawnFirework(Math.random()*W*0.7+W*0.15, Math.random()*H*0.25+H*0.05);
+      }, 2200);
+    });
+
+    // keep fireworks drawing loop alive (separate)
+    (function kick(){
+      requestAnimationFrame(function loop(){
+        if(running) {
+          // nothing needed here; draw loops are started when running true
+        }
+        requestAnimationFrame(loop);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Birthday Premiere</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, #0d0d0d, #000);
+      color: #fff;
+      font-family: 'Courier New', monospace;
+    }
+    .container {
+      text-align: center;
+      background: rgba(255,255,255,0.05);
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.2);
+    }
+    h1 {
+      font-size: 2em;
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+    }
+    input {
+      padding: 10px;
+      font-size: 1em;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+      text-align: center;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: 1em;
+      background: crimson;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: darkred;
+    }
+    .error {
+      color: #ff5555;
+      margin-top: 10px;
+      font-size: 0.9em;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎬 Enter Your Premiere Pass</h1>
+    <p>Password = your birthday (1509)</p>
+    <input type="password" id="password" placeholder="1509
+    ">
+    <br>
+    <button onclick="checkPassword()">Enter</button>
+    <p class="error" id="error">❌ Wrong password! Try again.</p>
+  </div>
+
+  <script>
+    function checkPassword() {
+      const pass = document.getElementById("password").value;
+      const correctPass = "14092005"; // ganti dengan tgl lahir temenmu
+      
+      if (pass === correctPass) {
+        window.location.href = "next.html"; // halaman berikutnya
+      } else {
+        const error = document.getElementById("error");
+        error.style.display = "block";
+      }
+    }
+  </script>
+</body>
+</html>

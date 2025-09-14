@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Birthday Cinema</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: url("cinema.jpg") no-repeat center center;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      transition: opacity 1.5s ease; /* transisi fade */
+    }
+
+    .screen-text {
+      position: absolute;
+      top: 10%;   /* posisi teks agak ke atas */
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70%;
+      height: 60%;
+      display: flex;
+      justify-content: flex-start;
+      align-items: flex-start;
+      color: #000000;
+      font-family: "Courier New", monospace;
+      font-size: 1em;
+      line-height: 1.5em;
+      text-align: left;
+      text-shadow: 0 0 5px #aaa;
+      white-space: pre-line;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 10px;
+      background-color: #000;
+      margin-left: 2px;
+      animation: blink 0.7s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% { background-color: transparent; }
+    }
+
+    /* efek fade-out */
+    .fade-out {
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="screen-text">
+    <span id="typed"></span><span class="cursor"></span>
+  </div>
+
+  <!-- efek suara ketik -->
+  <audio id="typeSound" src="typewriter.mp3" preload="auto"></audio>
+
+  <script>
+    const text = `Selamat ulang tahun, Kak Hafiz🥳
+
+Semoga sehat selalu, panjang umur, dan rezekinya makin lancar. Semoga apa yang lagi dicita-citakan bisa tercapai, dan makin banyak hal baik yang datang di umur baru ini. Pokoknya semoga hari-harimu ke depan makin seru dan penuh kebahagiaan, Have a Great Day kak!!
+
+-from Rehan`;
+
+    let i = 0;
+    const typeSound = document.getElementById("typeSound");
+
+    function typeWriter() {
+      if (i < text.length) {
+        document.getElementById("typed").innerHTML += text.charAt(i);
+
+        // mainkan sound untuk setiap huruf (kecuali spasi/enter)
+        if (text.charAt(i) !== " " && text.charAt(i) !== "\n") {
+          typeSound.currentTime = 0;
+          typeSound.play();
+        }
+
+        i++;
+        setTimeout(typeWriter, 70); // ⏱️ kecepatan ketik
+      } else {
+        // setelah selesai ketik, tunggu 2 detik lalu fade out
+        setTimeout(() => {
+          document.body.classList.add("fade-out");
+          setTimeout(() => {
+            window.location.href = "newpage.html";
+          }, 1500); // waktu transisi fade
+        }, 2000);
+      }
+    }
+
+    window.onload = typeWriter;
+  </script>
+</body>
+</html>
